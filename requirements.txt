@@ -1,4 +1,5 @@
 fastapi==0.170.8
+certifi>=2024.2.2
 uvicorn[standard]==0.58.0
 pymongo==4.20.3
 dnspython==2.9.2

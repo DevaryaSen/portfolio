@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 import os
 from typing import Annotated, AsyncIterator
 
+import certifi
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import ValidationError
@@ -28,7 +29,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         )
         raise RuntimeError(f"Required application settings are missing: {missing}") from exc
 
-    client = AsyncMongoClient(settings.mongo_url)
+    client = AsyncMongoClient(settings.mongo_url, tlsCAFile=certifi.where())
     app.state.mongo_client = client
     app.state.database = client[settings.db_name]
     try:
