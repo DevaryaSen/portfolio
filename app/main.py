@@ -81,5 +81,6 @@ async def health(
     try:
         await database.command("ping")
     except PyMongoError as exc:
+        print("HEALTH DB ERROR:", repr(exc), flush=True)
         raise ApiError(503, "database_unavailable", "Database is unavailable") from exc
     return {"status": "ok", "database": "ok"}
