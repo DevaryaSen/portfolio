@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+uploads/*
+!uploads/.gitkeep
+!frontend/.gitkeep
+# Unwanted / local-only files
+seed.py
+uploads/
+tests/
+Dockerfile
+.dockerignore
+docker-compose.yml
